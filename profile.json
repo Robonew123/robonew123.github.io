@@ -1,0 +1,32 @@
+{
+  "name": "Rohit Bose",
+  "url": "https://robonew123.github.io",
+  "email": "rohitbose269@gmail.com",
+  "cv": true,
+  "links": {
+    "Google Scholar": "https://scholar.google.co.in/citations?user=qtpDNeoAAAAJ&hl=en",
+    "GitHub": "https://github.com/Robonew123",
+    "LinkedIn": "https://www.linkedin.com/in/robo-math/"
+  },
+  "preview": false,
+  "role": "PhD research scholar",
+  "affiliation": "IIT (ISM) Dhanbad",
+  "department": "Department of Mathematics and Computing",
+  "location": "India",
+  "intro": "I study how machine learning can help us understand biological data. Much of my work starts with a question about variation. When two cells or two tumours look different in the data, what can our models tell us about why?\n\nMy background is in mathematics. I’m pursuing my PhD in the Department of Mathematics and Computing at IIT (ISM) Dhanbad, where I work on single-cell transcriptomics, multi-omics and the reliability of predictive models.",
+  "updates": [
+    {
+      "date": "2026-12-13",
+      "text": "I presented my ongoing multi-omics research at the Young Researchers’ Symposium at CODS in Gandhinagar."
+    }
+  ],
+  "navigation": {
+    "Home": "/",
+    "Research": "/research/",
+    "Publications": "/publications/",
+    "Teaching": "/teaching/",
+    "Writing": "/posts/",
+    "CV & contact": "/contact/"
+  },
+  "repository": "Robonew123/robonew123.github.io"
+}

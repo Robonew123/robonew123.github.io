@@ -1,0 +1,1 @@
+<a class="row" href="{{ site.prefix }}{{ item.url }}"><small>{{ item.data.status or item.data.category }}{% if item.data.category %} · {{ item.date | dateLabel }} · {{ item.templateContent | minutes }} min read{% endif %}</small><strong>{{ item.data.title }}</strong>{{ item.data.summary }}</a>

@@ -1,0 +1,15 @@
+---
+title: Home
+home: true
+---
+<section class="intro"><div>
+<div class="eyebrow">{{ site.role }} · {{ site.affiliation }}</div>
+<h1>{{ site.name }}</h1>
+{{ site.intro | renderMarkdown | safe }}
+<a href="{{ site.prefix }}/contact/">CV & contact ↗</a> {% for label,url in site.links %}<a class="resource" href="{{ url }}">{{ label }} ↗</a>{% endfor %}</div>
+{% photo "portrait", site.name, "portrait" %}</section>
+{% for label,key in [['Latest writing','posts'],['Selected research','research'],['Publications','publications']] %}
+<section class="band"><div><h2>{{ label }}</h2><a href="{{ site.prefix }}/{{ key }}/">View all →</a></div><div>
+{% for item in collections[key] %}{% if loop.index <= (1 if key=='posts' else 2) %}{% include "row.njk" %}{% endif %}{% endfor %}
+</div></section>{% endfor %}
+<section class="band"><h2>Updates</h2><div>{% for update in site.updates %}<time>{{ update.date | dateLabel }}</time>{{ update.text | renderMarkdown | safe }}{% endfor %}</div></section>

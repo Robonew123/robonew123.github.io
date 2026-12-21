@@ -1,0 +1,7 @@
+---
+title: CV & contact
+---
+<p>{{ site.name }}<br>{{ site.department }}<br>{{ site.affiliation }}, {{ site.location }}</p>
+{% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+{% if site.cv %}<p><a href="{{ site.prefix }}/cv.pdf" download>Download CV (PDF)</a></p>{% elif site.preview %}<p class="meta">Private preview · CV and profile links pending.</p>{% endif %}
+{% for label,url in site.links %}<p><a href="{{ url }}">{{ label }} ↗</a></p>{% endfor %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% set description = summary or "Machine learning and computational biology at IIT (ISM) Dhanbad." %}
+{% set heading = title + " · " + site.name %}
+<title>{{ heading | escape }}</title>
+{% if site.preview %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<link rel="canonical" href="{{ site.base }}{{ page.url }}">
+<meta name="description" content="{{ description | escape }}">
+<meta property="og:title" content="{{ heading | escape }}"><meta property="og:description" content="{{ description | escape }}">
+<meta property="og:type" content="{{ 'article' if category else 'website' }}"><meta property="og:url" content="{{ site.base }}{{ page.url }}">
+<meta property="og:image" content="{{ cover | share }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" href="{{ site.prefix }}/feed.xml">
+<link rel="stylesheet" href="{{ site.prefix }}/katex.min.css"><link rel="stylesheet" href="{{ site.prefix }}/style.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<script defer src="{{ site.prefix }}/app.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><a class="brand" href="{{ site.prefix }}/"><svg width="40" height="32" viewBox="0 0 40 32" fill="none" stroke="currentColor" aria-hidden="true">{% for i in range(6) %}<path d="M1 {{ 8+i*3 }} Q12 {{ -14+i*7 }} 20 16 T39 {{ 24-i*3 }}"/>{% endfor %}</svg>{{ site.name }}</a>
+<nav>{% for label,path in site.navigation %}<a href="{{ site.prefix }}{{ path }}" {% if page.url==path or (path!='/' and page.url.startsWith(path)) %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+<div class="tools"><button id="search" aria-label="Search site"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="6"/><path d="M14 14l5 5"/></svg></button><button id="theme" aria-label="Toggle dark mode">◐</button></div></header>
+<dialog><form method="dialog"><label>Search <input type="search" autofocus></label><button>Close</button></form><div id="results" aria-live="polite"></div></dialog>
+<main id="main">
+{% if home %}{{ content | safe }}{% else %}
+<article>
+{% if category %}<div class="eyebrow">{{ category }}</div>{% endif %}
+<h1>{{ title }}</h1>
+{% if category %}<div class="meta">{{ page.date | dateLabel }} · {{ content | minutes }} min read · {{ site.name }}<br>{{ venue }}</div>
+{% if cover %}{% photo cover, coverCaption, "cover" %}{% endif %}
+{% if toc %}<details><summary>In this article</summary><div id="toc"></div></details>{% endif %}{% endif %}
+{% if status %}<div class="eyebrow">{{ status }}</div>{% endif %}
+{{ content | safe }}
+{% for label,url in resources %}<a class="resource" href="{{ url }}">{{ label }} ↗</a>{% endfor %}
+{% if bibtex %}<details><summary>BibTeX</summary><pre>{{ bibtex | escape }}</pre></details>{% endif %}
+{% if category %}<p class="meta">{{ topics | join(' · ') }}</p><a href="{{ site.prefix }}/posts/">← All writing</a>{% endif %}
+</article>{% endif %}</main>
+<footer>{{ site.name }} · {{ site.affiliation }} <a href="{{ site.prefix }}/feed.xml">RSS</a><a href="{{ site.prefix }}/edit/">Edit site</a></footer></body></html>

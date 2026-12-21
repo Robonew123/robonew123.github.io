@@ -1,0 +1,35 @@
+---
+layout: false
+permalink: /edit/index.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Edit website · {{ site.name }}</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="editor.css">
+<script defer src="yaml.js"></script><script defer src="editor.js"></script>
+</head>
+<body>
+<header><a href="../">← Back to website</a><span>{{ site.name }}</span></header>
+<main>
+<h1>Edit website</h1>
+<details id="access" open>
+<summary>Connect to GitHub</summary>
+<form id="connect">
+<label>Repository <input name="repo" value="{{ site.repository or 'Robonew123/robonew123.github.io' }}" required pattern="[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"></label>
+<label>GitHub access token <input name="token" type="password" autocomplete="off" required></label>
+<p>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">fine-grained token</a> for this repository with <strong>Contents: Read and write</strong>. This page uses it to save directly to GitHub and keeps it only while the page is open.</p>
+<button>Connect</button>
+</form>
+</details>
+<section id="workbench" hidden>
+<div class="controls"><label>Section <select id="section"></select></label><label>Entry <select id="entry"></select></label><button id="add" type="button" hidden>New entry</button></div>
+<form id="fields"></form>
+<div class="controls"><button form="fields" class="primary">Save and publish</button><button type="button" id="remove" hidden>Delete entry</button><a id="runs" target="_blank" rel="noreferrer">Deployment activity</a></div>
+</section>
+<p id="message" role="status" aria-live="polite"></p>
+</main>
+</body></html>
