@@ -23,7 +23,7 @@ button{font:inherit;background:none;border:0;padding:8px;min-width:42px;min-heig
 h1,h2,h3,.row strong{font:520 1.7rem/1.22 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(2.1rem,4vw,3.15rem);margin:12px 0 24px}
 .intro h1{font-size:clamp(2.7rem,5vw,4.1rem);margin-bottom:16px}
-.eyebrow,small,time{font:600 14px/1.5 var(--sans);letter-spacing:.085em;color:var(--rust);text-transform:uppercase}
+.eyebrow,small,time{font:500 .9375rem/1.5 var(--serif);color:var(--rust)}
 .band{border-top:1px solid var(--line);grid-template-columns:24% 1fr;align-items:start;padding:40px 0}
 .band h2{margin:0 0 12px}
 .band p{margin:8px 0}
