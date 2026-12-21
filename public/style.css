@@ -42,6 +42,7 @@ figure img,.slot{display:block;width:100%;height:auto}
 .portrait{margin:0}.portrait>*{aspect-ratio:4/5;object-fit:cover}
 .cover{width:min(90vw,940px);position:relative;left:50%;transform:translateX(-50%)}
 .cover>*:first-child{aspect-ratio:2.45;object-fit:cover}
+.cover img[src$="/images/cods1440.webp"]{object-position:center 37%}
 figcaption{margin-top:8px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery figure{margin:12px 0}.gallery figure>*:first-child{aspect-ratio:4/3;object-fit:cover}
 details{border-block:1px solid var(--line);padding:14px 0;margin:24px 0}
